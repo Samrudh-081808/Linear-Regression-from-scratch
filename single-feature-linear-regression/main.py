@@ -7,7 +7,7 @@ from model import predict_fare
 
 # Load dataset
 data = pd.read_csv(
-    "https://download.mlcc.google.com/mledu-datasets/chicago_taxi_train.csv"
+    "data/chicago_taxi_train.csv"
 )
 
 
