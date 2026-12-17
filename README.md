@@ -1,55 +1,77 @@
-# 📈 Linear Regression From Scratch
+# 📈 Linear Regression from Scratch
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
-
-> Building Machine Learning algorithms from scratch to understand what's happening under the hood.
+A hands-on implementation of **single-feature and multi-feature linear regression** using Python and NumPy.
 
 ## ⚡ TL;DR
 
-Built a Linear Regression model using NumPy to predict Chicago taxi fares based on trip distance.
+Built linear regression models from scratch using gradient descent, without relying on ML frameworks for model training.
 
-**Implemented:**
-- 🎯 Predictions and Mean Squared Error
-- 📐 Gradient calculations using derivatives
-- ⚙️ Gradient Descent
-- 📊 Training and loss visualisation
+- Single-feature model: `TRIP_MILES`
+- Two-feature model: `TRIP_MILES` + `TRIP_MINUTES`
+- Dataset: Chicago Taxi Trips
+- Training examples: 31,694
 
-**No Scikit-learn, TensorFlow or Keras used for training.**
+## 🧠 Models
+
+### 1. Single-Feature Linear Regression
+
+Uses trip distance to predict fare.
+
+`predicted_fare = weight * trip_miles + bias`
+
+### 2. Two-Feature Linear Regression
+
+Uses both trip distance and trip duration.
+
+`predicted_fare = w1 * trip_miles + w2 * trip_minutes + bias`
+
+Implemented using NumPy operations, including `np.dot()` for vectorised predictions and gradient calculations.
 
 ## 📊 Results
 
-| Metric | Before | After |
+| Metric | Single Feature | Two Features |
 |---|---:|---:|
-| MSE | 16.6584 | 14.0252 |
+| Features | 1 | 2 |
+| Learning rate | 0.003 | 0.0003 |
+| Iterations | 20,000 | 20,000 |
+| Training MSE | 14.0252 | **12.08** |
 
-<badge color="success">15.8% reduction in training MSE</badge>
+### Improvement
 
-### ⚙️ Training Configuration
+The two-feature model achieved approximately **13.87% lower training MSE** than the single-feature model.
 
-| Parameter | Value |
-|---|---:|
-| Learning rate | 0.003 |
-| Iterations | 20,000 |
-| Final weight | 2.2781 |
-| Final bias | 5.0213 |
+Adding trip duration provided additional information that helped the model predict fares.
 
-## 🧠 Project Structure
+*Note: These are training-set results, obtained using different learning rates and iteration counts. They are not a controlled comparison of generalisation performance.*
+
+## 🛠️ Concepts Implemented
+
+- Linear regression
+- Mean Squared Error (MSE)
+- Gradient descent
+- Weight and bias optimisation
+- Multiple input features
+- NumPy vectorisation and dot products
+- Loss tracking and visualisation
+
+## 📂 Project Structure
 
 ```text
 Linear-Regression-from-scratch/
 │
 ├── data/
+│
 ├── single-feature-linear-regression/
 │   ├── plots/
-│   ├── experiments.py
 │   ├── main.py
 │   ├── model.py
 │   └── train.py
 │
 ├── multi-feature-linear-regression/
+│   ├── main.py
+│   ├── model.py
+│   └── train.py
+│
 ├── README.md
 └── requirements.txt
 ```
@@ -59,11 +81,17 @@ Linear-Regression-from-scratch/
 ```bash
 git clone https://github.com/Samrudh-081808/Linear-Regression-from-scratch.git
 
-cd Linear-Regression-from-scratch/single-feature-linear-regression
+cd Linear-Regression-from-scratch
 
-pip install -r ../requirements.txt
+pip install -r requirements.txt
+
+cd multi-feature-linear-regression
 
 python main.py
 ```
 
----
+## 🎯 Purpose
+
+The goal of this project was to understand how linear regression works internally by implementing its core components rather than simply using a prebuilt machine learning library.
+
+More experiments and models will be added as I continue learning machine learning.
